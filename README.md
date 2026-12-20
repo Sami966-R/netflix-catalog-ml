@@ -2,7 +2,7 @@
 
 **Can we distinguish movies from TV shows without reading the duration?** In this snapshot, minutes and seasons reveal the answer. I excluded duration and compared a random forest with and without genre features.
 
-[Download the interactive dashboard](https://github.com/Sami966-R/netflix-catalog-ml/raw/refs/heads/main/docs/index.html) and open the saved HTML in a browser. It works offline. You can also inspect the [scores](docs/robustness.csv) and [annual counts](docs/additions.csv) directly on GitHub.
+**[Open the live dashboard](https://sami966-r.github.io/netflix-catalog-ml/)** You can also inspect the [scores](docs/robustness.csv) and [annual counts](docs/additions.csv) directly on GitHub.
 
 ## What changes when we remove genres?
 
@@ -31,8 +31,6 @@ The date split trains on 7,289 earlier additions and evaluates through 25 Septem
 Use Python 3.12 in a virtual environment. Supply your own authorized copy of the training CSV at `data/netflix.csv`. This repository includes aggregate results. The original data, row-level outputs, generated notebook and model files stay local.
 
 Required columns are `show_id,type,title,director,country,date_added,release_year,rating,duration,listed_in`. Dates use month/day/year. Checks target the original 8,790 rows, with 8,787 remaining after deduplication. Other versions may fail those checks.
-
-Source SHA-256 is `90b02beeb554921f81d3b9a774d0f7766f6a65240162565f6b4082165dc2a1d3`.
 
 ```sh
 python -m pip install -r requirements.txt

@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netflix catalog • Muhammad Samiullah</title>
+<style>
+*{box-sizing:border-box}body{background:#101524;color:#f6f7ff;font:17px/1.5 system-ui;margin:auto;max-width:1080px;padding:4% 5%;font-variant-numeric:tabular-nums}
+header,summary,strong{color:#7de4c9}header{font:bold 14px monospace;letter-spacing:1.5px}h1{font-size:clamp(32px,5vw,55px);line-height:1.06;letter-spacing:-.04em;margin:25px 0 15px}
+p,small{color:#c1c9df}button,section{border:1px solid #394460;border-radius:14px;background:#1b2338;color:inherit;padding:12px 17px}button,summary{font:inherit;cursor:pointer}button[aria-pressed=true]{background:#81e6cd;color:#101524}section{margin:22px 0;padding:3%}b{float:right}i{display:block;background:#333e56;border-radius:7px;margin:7px 0 18px}span{display:block;background:#afa4ff;height:14px;border-radius:7px}i:last-child span{background:#81e6cd}table{width:100%;text-align:right}td,th{padding:6px;border-bottom:1px solid #394460}details{margin-top:25px}nav{display:flex;gap:8px;flex-wrap:wrap} @media(max-width:580px){body{font-size:15px}button{padding:9px}table{font-size:13px}}
+</style>
+<header>NETFLIX CATALOG &nbsp; / &nbsp; MUHAMMAD SAMIULLAH</header>
+<h1>Movie or TV show?</h1>
+<p>Duration gives away the answer. Movies use minutes and shows use seasons. How much can a classifier learn when we remove that shortcut?</p>
+<nav><button onclick="render(0)">2021 additions</button><button onclick="render(1)">Random split</button></nav>
+<section aria-live="polite"><small id="sample"></small><h2>Classification accuracy</h2><div id="bars"></div><strong id="gain"></strong><p id="stats"></p></section>
+<p>Genre tags can hint at format. The 2021 comparison reuses model settings from the random split, so it measures sensitivity to the split. A fresh catalog would give a stronger test.</p>
+<details><summary>SQL audit · 8,787 titles by year added</summary><p>Coverage ends on 25 September 2021. Counts describe this snapshot only.</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>year_added</th>
+      <th>movies</th>
+      <th>shows</th>
+      <th>titles</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2021</td>
+      <td>993</td>
+      <td>505</td>
+      <td>1498</td>
+    </tr>
+    <tr>
+      <td>2020</td>
+      <td>1284</td>
+      <td>595</td>
+      <td>1879</td>
+    </tr>
+    <tr>
+      <td>2019</td>
+      <td>1423</td>
+      <td>591</td>
+      <td>2014</td>
+    </tr>
+    <tr>
+      <td>2018</td>
+      <td>1236</td>
+      <td>411</td>
+      <td>1647</td>
+    </tr>
+    <tr>
+      <td>2017</td>
+      <td>836</td>
+      <td>349</td>
+      <td>1185</td>
+    </tr>
+    <tr>
+      <td>2016</td>
+      <td>251</td>
+      <td>175</td>
+      <td>426</td>
+    </tr>
+    <tr>
+      <td>2015</td>
+      <td>56</td>
+      <td>26</td>
+      <td>82</td>
+    </tr>
+    <tr>
+      <td>2014</td>
+      <td>19</td>
+      <td>5</td>
+      <td>24</td>
+    </tr>
+    <tr>
+      <td>2013</td>
+      <td>6</td>
+      <td>5</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>2012</td>
+      <td>3</td>
+      <td>0</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>2011</td>
+      <td>13</td>
+      <td>0</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>2010</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>2009</td>
+      <td>2</td>
+      <td>0</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>2008</td>
+      <td>1</td>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table></details>
+<script>
+const data=[{"split":"Stratified","features":"Majority","train":7029,"test":1758,"accuracy":0.696814562002275,"macro_f1":0.410660408984244,"tv_recall":0.0},{"split":"Stratified","features":"Country + year","train":7029,"test":1758,"accuracy":0.708191126279864,"macro_f1":0.684365698086464,"tv_recall":0.714821763602251},{"split":"Stratified","features":"With genres","train":7029,"test":1758,"accuracy":0.893629124004551,"macro_f1":0.872687384182837,"tv_recall":0.804878048780488},{"split":"2021 additions","features":"Majority","train":7289,"test":1498,"accuracy":0.662883845126836,"macro_f1":0.398635086310719,"tv_recall":0.0},{"split":"2021 additions","features":"Country + year","train":7289,"test":1498,"accuracy":0.738317757009346,"macro_f1":0.728983901934722,"tv_recall":0.81980198019802},{"split":"2021 additions","features":"With genres","train":7289,"test":1498,"accuracy":0.88785046728972,"macro_f1":0.875018126702172,"tv_recall":0.841584158415842}];
+function render(n){
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ const rows=data.filter(r=>r.split===(n?'Stratified':'2021 additions'));
+ const last=rows[2], el=id=>document.getElementById(id);
+ el('sample').textContent=(n?'Stratified sample':'Trained on pre-2021 additions')+'   •   '+last.train.toLocaleString('en-US')+' train   /   '+last.test.toLocaleString('en-US')+' test';
+ el('bars').innerHTML=rows.map((r,i)=>'<b>'+(100*r.accuracy).toFixed(2)+'%</b>'+['Always predict movie','Country + release year','Country + year + genres'][i]+'<i><span style="width:'+100*r.accuracy+'%"></span></i>').join('');
+ el('gain').textContent='Adding genres raised accuracy by '+((last.accuracy-rows[1].accuracy)*100).toFixed(2)+' percentage points.';
+ el('stats').textContent='Random forest with genres   •   Macro F1 '+last.macro_f1.toFixed(3)+'   •   TV show recall '+(100*last.tv_recall).toFixed(1)+'%';
+}
+render(0);
+</script></html>

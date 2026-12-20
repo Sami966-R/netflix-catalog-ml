@@ -1,8 +1,23 @@
 # Netflix catalog analysis
 
-**Can we distinguish movies from TV shows without reading the duration?** In this snapshot, minutes and seasons reveal the answer. I excluded duration and compared a random forest with and without genre features.
+**[Open the six interactive workflows](https://sami966-r.github.io/netflix-catalog-ml/)** · [Download the complete project](https://github.com/Sami966-R/netflix-catalog-ml/archive/refs/heads/main.zip)
 
-**[Open the live dashboard](https://sami966-r.github.io/netflix-catalog-ml/)** You can also inspect the [scores](docs/robustness.csv) and [annual counts](docs/additions.csv) directly on GitHub.
+Search for *Money Heist* in **Similar titles**. In **Movie or TV** and **Age ratings**, choose a country, genre and year, then select **Estimate**. The browser finds 25 neighbors in the corresponding training partition. The age estimate also filters by format. These exploratory votes have no validated accuracy. Search the separate random forest panel to inspect actual test predictions.
+
+Use **Clusters** to inspect group membership, **Forecasts** to compare three methods by year, and **Catalog** to filter titles or expand the SQL audit. Inputs stay in the browser.
+
+## Project files
+
+- [Original dataset](data/netflix.csv) · 8,790 rows from the supplied training snapshot. No additional data license is granted.
+- [Executed notebook](Netflix_ML_All_Tasks.ipynb) · all six tasks with charts
+- [Technical report](reports/Netflix_ML_Professional_Report.pdf) · original six-task analysis
+- [Models](models/) · four trained artifacts and forecast settings. Prefer rebuilding locally. Only load trusted joblib files.
+- [Evidence archive](evidence.zip) · extracted outputs, assignments, test predictions, charts and checks. The source fingerprint is omitted from public results.
+- [Scores](docs/robustness.csv) · [Annual counts](docs/additions.csv) · [SQL](audit.sql)
+
+## Format prediction
+
+**Can we distinguish movies from TV shows without reading the duration?** In this snapshot, minutes and seasons reveal the answer. I excluded duration and compared a random forest with and without genre features.
 
 ## What changes when we remove genres?
 
@@ -28,9 +43,7 @@ The date split trains on 7,289 earlier additions and evaluates through 25 Septem
 
 ## Reproduce the analysis
 
-Use Python 3.12 in a virtual environment. Supply your own authorized copy of the training CSV at `data/netflix.csv`. This repository includes aggregate results. The original data, row-level outputs, generated notebook and model files stay local.
-
-Required columns are `show_id,type,title,director,country,date_added,release_year,rating,duration,listed_in`. Dates use month/day/year. Checks target the original 8,790 rows, with 8,787 remaining after deduplication. Other versions may fail those checks.
+Use Python 3.12 in a virtual environment. From the extracted project root, run the following commands to regenerate evidence and models. No separate data download is needed. The checks expect the bundled snapshot. Run without Python optimization.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -38,8 +51,9 @@ python run_all.py
 python verify_evidence.py
 python robustness.py
 python dashboard.py
+python export_web.py
 ```
 
-The runner builds an executed notebook and writes local evidence. The last two scripts refit the format classifiers, verify scores against individual predictions and generate the offline dashboard. Run without Python optimization so assertions remain active.
+Open `docs/index.html` with both JavaScript files in the same folder. The bundled dashboard also works without Python. To regenerate the optional PDF, install `requirements-report.txt` and run `python build_report.py`. The report generator uses DejaVu fonts on Linux.
 
 Muhammad Samiullah · Independent portfolio extension of machine learning training tasks. No affiliation with Netflix.

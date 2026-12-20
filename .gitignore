@@ -1,10 +1,5 @@
-data/
 evidence/
-models/
-*.ipynb
-*.zip
 *.rar
-*.pdf
 .env*
 .venv/
 __pycache__/

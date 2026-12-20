@@ -103,7 +103,7 @@ def load_data():
              'date_added_min': str(df.date_added.min().date()), 'date_added_max': str(df.date_added.max().date()),
              'source_sha256': hashlib.sha256((ROOT / 'data/netflix.csv').read_bytes()).hexdigest()}
     save_json(p / 'audit.json', audit)
-    print(json.dumps(audit, indent=2))
+    print(json.dumps({k:v for k,v in audit.items() if k != 'source_sha256'}, indent=2))
     print('Unverifiable title/country values are retained, not silently corrected.')
     return df
 
